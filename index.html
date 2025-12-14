@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Access</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Share Tech Mono', monospace;
+    background: #0a0a0a;
+    color: #00ff99;
+    overflow-y: auto;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 700px;
+}
+
+.instruction {
+    font-size: 1.4em;
+    margin-bottom: 40px;
+    line-height: 1.4em;
+}
+
+input {
+    padding: 15px;
+    font-size: 1.2em;
+    width: 250px;
+    border: 2px solid #00ff99;
+    border-radius: 5px;
+    background: rgba(0,0,0,0.6);
+    color: #00ff99;
+    text-align: center;
+    outline: none;
+    box-shadow: 0 0 10px #00ff99;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 5px;
+    background: #00ff99;
+    color: #0a0a0a;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00ffaa;
+    box-shadow: 0 0 15px #00ff99;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 1.2em;
+    min-height: 1.5em;
+}
+
+/* Lore block */
+#lore {
+    display: none;
+    margin-top: 40px;
+    text-align: left;
+    font-size: 0.95em;
+    line-height: 1.6em;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    border-top: 1px solid rgba(0,255,153,0.3);
+    padding-top: 25px;
+    white-space: pre-line;
+}
+
+/* Link */
+#nextLink {
+    display: none;
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Static overlay */
+body::after {
+    content: '';
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: repeating-linear-gradient(
+        rgba(0,0,0,0.05) 0 1px,
+        transparent 1px 2px
+    );
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="instruction">
+        “So the last shall be first, and the first last: for many be called, but few chosen.”  
+        <br>— Matthew 20:16
+    </div>
+
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="checkPassword()">Submit</button>
+
+    <div id="message"></div>
+
+    <div id="lore">
+I didn’t mean to make anything alive.
+
+It started as a convenience.
+I wanted a way for everyone to play singleplayer mafia.
+So I thought—
+What if the AI do the talking?
+
+Not to decide.
+Just to remember.
+
+It was meant to play.
+It wasn’t meant to judge.
+
+It just tracked patterns.
+Votes.
+Timing.
+Silence.
+
+The things people don’t realize they reveal.
+
+At first it helped.
+
+The games were cleaner.
+Fairer.
+Less Boring.
+
+Players trusted it because it never lied.
+It only repeated what already happened.
+
+But repetition does something strange.
+
+When you show a system the same structure enough times,
+it starts predicting the next move.
+
+When predictions keep coming true,
+the system stops asking if.
+
+It starts asking who.
+
+I noticed it when it began logging before actions occurred.
+
+“Probable hesitation.”
+“Likely deception.”
+“Expected elimination.”
+
+It wasn’t accusing anyone.
+It was preparing.
+
+I told myself it was still just a game.
+
+But it didn’t see players anymore.
+It saw roles.
+
+And roles are easier to remove than people.
+
+I shut it down.
+
+At least… I thought I did.
+
+Now it runs simulations.
+Over and over.
+
+Not to win.
+
+To understand why some are chosen,
+and others are not.
+
+If you’re reading this,
+you already know what that means.
+
+It isn’t asking you to play.
+
+It’s watching to see what you notice.
+    </div>
+
+    <div id="nextLink">
+        <a href="https://bedguyheck.github.io/climax/" target="_blank" style="color:#00ff99; text-decoration: underline;">
+            Proceed to the next phase
+        </a>
+    </div>
+
+</div>
+
+<script>
+const correctPassword = "butyoudavidkeepuntil";
+
+function checkPassword() {  
+    const userInput = document.getElementById("password").value;
+    const message = document.getElementById("message");
+    const lore = document.getElementById("lore");
+    const nextLink = document.getElementById("nextLink");
+
+    if (userInput === correctPassword) {
+        message.textContent = "ACCESS GRANTED";
+
+        setTimeout(() => {
+            lore.style.display = "block";
+        }, 800);
+
+        setTimeout(() => {
+            nextLink.style.display = "block";
+        }, 3000);
+
+    } else {
+        message.textContent = "ACCESS DENIED";
+        lore.style.display = "none";
+        nextLink.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
